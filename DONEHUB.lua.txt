@@ -1033,6 +1033,8 @@ local tbl = {
 
 			fn16(Frame4, "BackgroundColor3")
 			fn4(Frame4, 9)
+			-- Logo uses the exact same artwork as the floating menu open/close button.
+			-- Keep the source image untinted; the animated monochrome border is independent.
 			local LogoStroke = fn5(Frame4, Color3.fromRGB(255, 255, 255), 0.04, 1.45)
 			local LogoBorderGradient = fn3("UIGradient", {
 				Color = ColorSequence.new({
@@ -1050,16 +1052,14 @@ local tbl = {
 				TweenInfo.new(3.6, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1),
 				{ Rotation = 360 }
 			):Play()
-			fn3("TextLabel", {
+			fn3("ImageLabel", {
 				Name = "GlassLogo",
-				Size = UDim2.new(1, 0, 1, 0),
+				Size = UDim2.new(1, -4, 1, -4),
+				Position = UDim2.new(0, 2, 0, 2),
 				BackgroundTransparency = 1,
-				Text = "k",
-				Font = Enum.Font.GothamBlack,
-				TextSize = 19,
-				TextColor3 = Color3.fromRGB(255, 255, 255),
-				TextXAlignment = Enum.TextXAlignment.Center,
-				TextYAlignment = Enum.TextYAlignment.Center,
+				Image = "rbxassetid://109312391453397",
+				ImageColor3 = Color3.new(1, 1, 1),
+				ScaleType = Enum.ScaleType.Fit,
 				Parent = Frame4,
 			})
 
@@ -5451,6 +5451,15 @@ local tbl = {
 				end
 
 				toggle(v19, tbl12)
+
+				Effects:Toggle({
+					Name = "Viền logo trắng đen",
+					Desc = "Bật/tắt viền chuyển động quanh biểu tượng menu",
+					Default = true,
+					Callback = function(value)
+						LogoStroke.Transparency = value and 0.04 or 1
+					end,
+				})
 
 				local function fn22(arg5)
 					DoneHub:SetEffect(arg5)
